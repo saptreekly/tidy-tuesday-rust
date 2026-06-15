@@ -1,0 +1,6 @@
+/target/
+/output/
+/book/book/
+/book/src/analyses/*/assets/charts/*.svg
+.DS_Store
+*.swp

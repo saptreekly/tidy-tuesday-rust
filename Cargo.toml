@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/tt-analyze"]
+resolver = "2"

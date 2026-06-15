@@ -1,0 +1,75 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  WEEKS: "2025-04-08"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: .
+
+      - name: Run analyzers
+        run: |
+          for week in $WEEKS; do
+            cargo run -p tt-analyze --release -- --week "$week" --output-dir output
+          done
+
+      - name: Copy chart assets into book
+        run: |
+          for week in $WEEKS; do
+            rm -rf "book/src/analyses/$week/assets/charts"
+            mkdir -p "book/src/analyses/$week/assets/charts"
+            cp -R "output/$week/charts/." "book/src/analyses/$week/assets/charts/"
+          done
+
+      - name: Install mdBook
+        run: cargo install mdbook --locked
+
+      - name: Build mdBook site
+        run: mdbook build book
+
+      - name: Add .nojekyll
+        run: touch book/book/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: book/book
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

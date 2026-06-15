@@ -1,0 +1,24 @@
+[package]
+name = "tt-analyze"
+version = "0.1.0"
+edition = "2021"
+description = "Tidy Tuesday data analysis and chart generation"
+
+[[bin]]
+name = "tt-analyze"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+plotters = { version = "0.3", default-features = false, features = [
+    "svg_backend",
+    "all_series",
+] }
+polars = { version = "0.46", features = ["lazy", "csv", "strings", "temporal"] }
+reqwest = { version = "0.12", features = ["blocking", "rustls-tls"], optional = true }
+
+[features]
+default = ["fetch"]
+fetch = ["dep:reqwest"]

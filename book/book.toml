@@ -1,0 +1,16 @@
+[book]
+title = "Tidy Tuesday Analyses"
+authors = ["Jack Weekly"]
+description = "My TidyTuesday analyses: one write-up per week with findings, methods, and charts."
+language = "en"
+src = "src"
+
+[output.html]
+default-theme = "rust"
+preferred-dark-theme = "navy"
+git-repository-url = "https://github.com/saptreekly/tidy-tuesday-rust"
+edit-url-template = "https://github.com/saptreekly/tidy-tuesday-rust/edit/main/book/{path}"
+site-url = "/tidy-tuesday-rust/"
+
+[output.html.search]
+enable = true

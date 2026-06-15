@@ -1,0 +1,12 @@
+date = "2025-04-08"
+title = "Emergency Department Wait Times"
+dataset = "care_state.csv"
+measure = "OP_18b"
+
+[[questions]]
+slug = "state-wait-times"
+title = "Which states have the longest ED waits?"
+
+[[questions]]
+slug = "ed-measures"
+title = "How do ED measures compare?"
